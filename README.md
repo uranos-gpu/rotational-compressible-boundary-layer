@@ -1,6 +1,6 @@
 # Rotational Compressible Boundary Layer
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17870172.svg)](https://doi.org/10.5281/zenodo.17870172)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17870171.svg)](https://doi.org/10.5281/zenodo.17870171)
 
 This repository collects **reference solutions and datasets** for **rotational, compressible boundary-layer flows**, intended for inflow generation, validation, and theoretical analysis.
 
@@ -8,15 +8,33 @@ This repository collects **reference solutions and datasets** for **rotational, 
 
 ## Repository Layout
 
-At the top level you will find the **case directories**:
+At the top level you will find the **case directories**, grouped in two sets.
 
-- `MR00/`
-- `MR02/`
-- `MR04/`
-- `MR06/`
-- …
+**Quasi-adiabatic sweep** — rotation rate varied at a quasi-adiabatic wall:
 
-Each directory contains a **self-contained laminar compressible boundary-layer solution** for a specific **rotational Mach number** regime.
+- `MR00/`, `MR02/`, `MR04/`, `MR06/`
+
+**Cooled sweep** — isothermal wall, arranged as an L of two branches:
+
+- rotation branch, `T_wall/T_r,0 = 0.5`: `MR00-T50/`, `MR02-T50/`, `MR04-T50/`, `MR06-T50/`
+- thermal branch, `Ma_rot = 0.6`: `MR06-T60/`, `MR06-T70/`, `MR06-T80/`, `MR06-T90/`
+
+where `MRxx` is the rotational Mach number, `Txx` the wall-to-recovery
+temperature ratio `T_wall/T_r,0`.
+
+Each directory is **self-contained**. The cooled cases carry the curves shown in
+the figures of the accompanying paper, sampled exactly as plotted:
+
+| folder | content |
+|---|---|
+| `*-wall-properties/` | transformed skin friction against `Re_theta_i`, with van Driest II and with the mapping-based formulation; Reynolds analogy factor `s = 2St/Cf` |
+| `*-velocity-and-angle/` | mean in-plane velocity under the van Driest, Trettel–Larsson and Griffin transformations; mean-flow yaw angle at `x/delta_0 = 60` |
+| `*-temperature-velocity/` | temperature–velocity relation, DNS together with the relations of Walz and of Zhang et al. |
+| `*-rotated-Reynolds-stress-components/` | Reynolds stresses in the mean-aligned frame, Morkovin scaling, against `y_star` |
+
+All profiles of the cooled cases are taken at the station `Re_tau = 450`, except
+the yaw angle, which is read at the common station `x/delta_0 = 60` because it
+depends on the distance from the inlet rather than on the local Reynolds number.
 
 > 🔎 **Tip:** open any `MRxx/` directory and inspect the headers in the data files to see the exact column layout and units.
 
@@ -57,8 +75,8 @@ If this repository helps your research, please cite:
 
 **Dataset DOI**
 
-- De Vanna & Regazzo (2025). *Rotational Compressible Boundary Layer Dataset.*  
-  DOI: [10.5281/zenodo.17870172](https://doi.org/10.5281/zenodo.17870172)
+- Regazzo, De Vanna & Benini. *Rotational Compressible Boundary Layer Dataset.*  
+  DOI: [10.5281/zenodo.17870171](https://doi.org/10.5281/zenodo.17870171) (concept DOI, always resolves to the latest version)
 
 **URANOS solver**
 
